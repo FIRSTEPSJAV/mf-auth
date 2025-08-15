@@ -4,7 +4,7 @@
       <img class="w-50 h-20" src="logo.svg" alt="Logo" />
 
       <div class="flex items-center mt-5 md:mt-0 gap-5">
-        <a class=" text-lg" href="/login"> Iniciar Sesion </a>
+        <a class="text-lg" href="/login"> Iniciar Sesion </a>
         <p class="text-lg">|</p>
         <a class="text-green-600 text-lg" href="/register"> Crear Cuenta </a>
       </div>
@@ -24,29 +24,54 @@
         aria-label="Freelancer"
       />
       <div class="tab-content mt-5">
-        <form action="">
-          <fieldset class="fieldset w-full">
-            <label class="label text-lg">Email</label>
+        <form [formGroup]="signupForm" (ngSubmit)="createUserFreelancer()">
+          <label class="label text-lg">Email</label>
+          <label class="input w-full">
+            <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
+            <input
+              class="text-lg w-full"
+              type="email"
+              placeholder="mail@site.com"
+              formControlName="email"
+            />
+          </label>
+          <div
+            *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid"
+            class="text-red-500 text-md"
+          >
+            <small *ngIf="signupForm.get('email')?.errors?.['required']"
+              >El email es obligatorio.</small
+            >
+            <small *ngIf="signupForm.get('email')?.errors?.['email']">El email no es válido.</small>
+          </div>
 
-            <label class="input w-full">
-              <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
-              <input class="text-lg w-full" type="email" placeholder="mail@site.com" required />
-            </label>
+          <label class="label text-lg mt-3">Password</label>
+          <label class="input w-full">
+            <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
+            <input
+              class="text-lg w-full"
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              formControlName="password"
+            />
+          </label>
+          <div
+            *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid"
+            class="text-red-500 text-md"
+          >
+            <small *ngIf="signupForm.get('password')?.errors?.['required']"
+              >La contraseña es obligatoria.</small
+            >
+            <small *ngIf="signupForm.get('password')?.errors?.['minlength']"
+              >Mínimo 6 caracteres.</small
+            >
+          </div>
 
-            <label class="label text-lg">Password</label>
-            <label class="input w-full">
-              <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
-              <input
-                class="text-lg w-full"
-                type="password"
-                placeholder="Ingresa tu contraseña"
-                required
-              />
-            </label>
-
-            <button class="btn bg-green-600 text-white btn-lg mt-4">Iniciar Sesion</button>
-          </fieldset>
+          <button class="btn bg-green-600 w-full text-white btn-lg mt-4" >
+            Crear Cuenta
+          </button>
         </form>
+
         <div class="flex justify-between items-center mt-5">
           <p class="text-gray-500 text-lg">¿Olvidaste tu contraseña?</p>
           <a class="text-green-600 text-lg underline" href="/reset-password"> Click Aqui </a>
@@ -55,28 +80,52 @@
 
       <input type="radio" name="my_tabs_2" class="tab text-lg" aria-label="Contratista" />
       <div class="tab-content mt-5">
-        <form action="">
-          <fieldset class="fieldset w-full">
-            <label class="label text-lg">Email</label>
+        <form [formGroup]="signupFormContratista" (ngSubmit)="createUserContratista()">
+          <label class="label text-lg">Email</label>
+          <label class="input w-full">
+            <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
+            <input
+              class="text-lg w-full"
+              type="email"
+              placeholder="mail@site.com"
+              formControlName="email"
+            />
+          </label>
+          <div
+            *ngIf="signupFormContratista.get('email')?.touched && signupFormContratista.get('email')?.invalid"
+            class="text-red-500 text-md"
+          >
+            <small *ngIf="signupFormContratista.get('email')?.errors?.['required']"
+              >El email es obligatorio.</small
+            >
+            <small *ngIf="signupFormContratista.get('email')?.errors?.['email']">El email no es válido.</small>
+          </div>
 
-            <label class="input w-full">
-              <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
-              <input class="text-lg w-full" type="email" placeholder="mail@site.com" required />
-            </label>
+          <label class="label text-lg mt-3">Password</label>
+          <label class="input w-full">
+            <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
+            <input
+              class="text-lg w-full"
+              type="password"
+              placeholder="Ingresa tu contraseña"
+              formControlName="password"
+            />
+          </label>
+          <div
+            *ngIf="signupFormContratista.get('password')?.touched && signupFormContratista.get('password')?.invalid"
+            class="text-red-500 text-md"
+          >
+            <small *ngIf="signupFormContratista.get('password')?.errors?.['required']"
+              >La contraseña es obligatoria.</small
+            >
+            <small *ngIf="signupFormContratista.get('password')?.errors?.['minlength']"
+              >Mínimo 6 caracteres.</small
+            >
+          </div>
 
-            <label class="label text-lg">Password</label>
-            <label class="input w-full">
-              <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
-              <input
-                class="text-lg w-full"
-                type="password"
-                placeholder="Ingresa tu contraseña"
-                required
-              />
-            </label>
-
-            <button class="btn bg-green-600 text-white btn-lg mt-4">Iniciar Sesion</button>
-          </fieldset>
+          <button class="btn bg-green-600 w-full text-white btn-lg mt-4" >
+            Crear Cuenta
+          </button>
         </form>
         <div class="flex justify-between items-center mt-5">
           <p class="text-gray-500 text-lg">¿Olvidaste tu contraseña?</p>
