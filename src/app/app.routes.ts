@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Login } from './login/login';
 import { Signup } from './signup/signup';
+import { ForgotPassword } from './forgot-password/forgot-password';
 
 export const routes: Routes = [
   {
@@ -10,5 +11,9 @@ export const routes: Routes = [
   {
     path: 'register',
     component: Signup,
+  },
+  {
+    path: 'forgot-password',
+    component: ForgotPassword,
   },
 ];
