@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "mf_configuration": {
+    "mf_authentication": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mf_configuration:build:production"
+              "buildTarget": "mf_authentication:build:production"
             },
             "development": {
-              "buildTarget": "mf_configuration:build:development"
+              "buildTarget": "mf_authentication:build:development"
             }
           },
           "defaultConfiguration": "development"
