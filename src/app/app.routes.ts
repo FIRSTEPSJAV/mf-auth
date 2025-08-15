@@ -3,6 +3,7 @@ import { Login } from './login/login';
 import { Signup } from './signup/signup';
 import { ForgotPassword } from './forgot-password/forgot-password';
 import { ResetPassword } from './reset-password/reset-password';
+import { ConfirmEmail } from './confirm-email/confirm-email';
 
 export const routes: Routes = [
   {
@@ -20,5 +21,9 @@ export const routes: Routes = [
   {
     path: 'reset-password/:token',
     component: ResetPassword,
+  },
+  {
+    path: 'confirm-email',
+    component: ConfirmEmail,
   },
 ];

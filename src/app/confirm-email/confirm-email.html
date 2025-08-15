@@ -1,0 +1,39 @@
+<div class="h-[100vh] w-full grid md:grid-cols-2">
+  <div class="hidden md:flex h-[100vh] w-full relative">
+    <img class="w-full h-full object-cover" src="imglogin.jpg" alt="Imagen Login" />
+    <div class="absolute inset-0 bg-green-600/40"></div>
+  </div>
+  <div class="flex flex-col justify-center px-10 py-10 md:py-0 md:px-50">
+    <div class="flex flex-col md:flex-row md:justify-between items-center">
+      <img class="w-50 h-20" src="logo.svg" alt="Logo" />
+
+      <div class="flex items-center mt-5 md:mt-0 gap-5">
+        <a class="text-lg" href="/login"> Iniciar Sesion </a>
+        <p class="text-lg">|</p>
+        <a class="text-lg" href="/register"> Crear Cuenta </a>
+      </div>
+    </div>
+
+    <h1 class="text-3xl mt-10 md:mt-20 font-bold">Verificar Email</h1>
+    <p class="text-gray-500 text-lg mt-3">
+      Ingresa el codigo otp que fue enviado a tu correo
+    </p>
+
+    <div class="justify-center p-0 mt-7">
+      <div class="mt-5">
+        <form action="">
+          <fieldset class="fieldset w-full">
+            <label class="label text-lg">Numero OTP</label>
+
+            <label class="input w-full">
+              <input class="text-lg w-full" type="number"  required />
+            </label>
+
+            <button class="btn bg-green-600 text-white btn-lg mt-4">Verificar Email</button>
+          </fieldset>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+</div>
