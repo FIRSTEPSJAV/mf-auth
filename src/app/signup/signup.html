@@ -1,17 +1,17 @@
 <div class="h-[100vh] w-full grid md:grid-cols-2">
-  <div class="flex flex-col justify-center px-10 py-10 md:py-0 md:px-50">
+  <div class="flex flex-col justify-center px-10 md:px-20 py-10 md:py-0 2xl:px-50">
     <div class="flex flex-col md:flex-row md:justify-between items-center">
-      <img class="w-50 h-20" src="logo.svg" alt="Logo" />
+      <img class="w-40 h-20" src="logo.svg" alt="Logo" />
 
       <div class="flex items-center mt-5 md:mt-0 gap-5">
-        <a class="text-lg" href="/login"> Iniciar Sesion </a>
-        <p class="text-lg">|</p>
-        <a class="text-green-600 text-lg" href="/register"> Crear Cuenta </a>
+        <a class="text-md" href="/login"> Iniciar Sesion </a>
+        <p class="text-md">|</p>
+        <a class="text-green-600 text-md" href="/register"> Crear Cuenta </a>
       </div>
     </div>
 
-    <h1 class="text-3xl mt-10 md:mt-20 font-bold">Crear una cuenta</h1>
-    <p class="text-gray-500 text-lg mt-3">
+    <h1 class="text-2xl mt-10 2xl:mt-20 font-bold">Crear una cuenta</h1>
+    <p class="text-gray-500 text-sm mt-3">
       Crea una cuenta y accede a las funcionalidades que tenemos para ti
     </p>
 
@@ -20,16 +20,16 @@
         type="radio"
         checked="checked"
         name="my_tabs_2"
-        class="tab text-lg"
+        class="tab text-md"
         aria-label="Freelancer"
       />
       <div class="tab-content mt-5">
         <form [formGroup]="signupForm" (ngSubmit)="createUserFreelancer()">
-          <label class="label text-lg">Email</label>
+          <label class="label text-xs">Email</label>
           <label class="input w-full">
-            <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
+            <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
             <input
-              class="text-lg w-full"
+              class="text-md w-full"
               type="email"
               placeholder="mail@site.com"
               formControlName="email"
@@ -45,11 +45,11 @@
             <small *ngIf="signupForm.get('email')?.errors?.['email']">El email no es válido.</small>
           </div>
 
-          <label class="label text-lg mt-3">Password</label>
+          <label class="label text-xs mt-3">Password</label>
           <label class="input w-full">
-            <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
+            <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
             <input
-              class="text-lg w-full"
+              class="text-md w-full"
               type="password"
               placeholder="Ingresa tu contraseña"
               formControlName="password"
@@ -67,25 +67,25 @@
             >
           </div>
 
-          <button class="btn bg-green-600 w-full text-white btn-lg mt-4" >
+          <button class="btn bg-green-600 w-full text-white mt-4" >
             Crear Cuenta
           </button>
         </form>
 
         <div class="flex justify-between items-center mt-5">
-          <p class="text-gray-500 text-lg">¿Olvidaste tu contraseña?</p>
-          <a class="text-green-600 text-lg underline" href="/reset-password"> Click Aqui </a>
+          <p class="text-gray-500 text-sm">¿Olvidaste tu contraseña?</p>
+          <a class="text-green-600 text-sm underline" href="/reset-password"> Click Aqui </a>
         </div>
       </div>
 
-      <input type="radio" name="my_tabs_2" class="tab text-lg" aria-label="Contratista" />
+      <input type="radio" name="my_tabs_2" class="tab text-md" aria-label="Contratista" />
       <div class="tab-content mt-5">
         <form [formGroup]="signupFormContratista" (ngSubmit)="createUserContratista()">
-          <label class="label text-lg">Email</label>
+          <label class="label text-xs">Email</label>
           <label class="input w-full">
-            <lucide-angular [img]="User" class="text-gray-500"></lucide-angular>
+            <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
             <input
-              class="text-lg w-full"
+              class="text-md w-full"
               type="email"
               placeholder="mail@site.com"
               formControlName="email"
@@ -101,11 +101,11 @@
             <small *ngIf="signupFormContratista.get('email')?.errors?.['email']">El email no es válido.</small>
           </div>
 
-          <label class="label text-lg mt-3">Password</label>
+          <label class="label text-xs mt-3">Password</label>
           <label class="input w-full">
-            <lucide-angular [img]="Key" class="text-gray-500"></lucide-angular>
+            <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
             <input
-              class="text-lg w-full"
+              class="text-md w-full"
               type="password"
               placeholder="Ingresa tu contraseña"
               formControlName="password"
@@ -123,13 +123,13 @@
             >
           </div>
 
-          <button class="btn bg-green-600 w-full text-white btn-lg mt-4" >
+          <button class="btn bg-green-600 w-full text-white mt-4" >
             Crear Cuenta
           </button>
         </form>
         <div class="flex justify-between items-center mt-5">
-          <p class="text-gray-500 text-lg">¿Olvidaste tu contraseña?</p>
-          <a class="text-green-600 text-lg underline" href="/reset-password"> Click Aqui </a>
+          <p class="text-gray-500 text-sm">¿Olvidaste tu contraseña?</p>
+          <a class="text-green-600 text-sm underline" href="/reset-password"> Click Aqui </a>
         </div>
       </div>
     </div>
