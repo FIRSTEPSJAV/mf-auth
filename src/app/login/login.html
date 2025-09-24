@@ -1,4 +1,4 @@
-<div class="h-[100vh] w-full grid md:grid-cols-2">
+<div class="h-[100vh] w-full grid md:grid-cols-2 relative">
   <div class="flex flex-col justify-center px-10 md:px-20 py-10 md:py-0 2xl:px-50">
     <div class="flex flex-col md:flex-row md:justify-between items-center">
       <img class="w-40 h-20" src="logo.svg" alt="Logo" />
@@ -24,27 +24,67 @@
         aria-label="Freelancer"
       />
       <div class="tab-content mt-5">
-        <form action="">
+        <form [formGroup]="loginFreelancerForm" (ngSubmit)="loginUserFreelancer()">
           <fieldset class="fieldset w-full">
-            <label class="label ">Email</label>
+            <div>
+              <label class="label">Username</label>
 
-            <label class="input w-full">
-              <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
-              <input class="text-md w-full" type="email" placeholder="mail@site.com" required />
-            </label>
+              <label class="input w-full">
+                <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
+                <input
+                  class="text-md w-full"
+                  type="email"
+                  placeholder="ej. username123"
+                  formControlName="username"
+                  required
+                />
+              </label>
 
-            <label class="label">Password</label>
-            <label class="input w-full">
-              <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
-              <input
-                class="text-md w-full"
-                type="password"
-                placeholder="Ingresa tu contraseña"
-                required
-              />
-            </label>
+              <div
+                *ngIf="
+                  loginFreelancerForm.get('username')?.touched &&
+                  loginFreelancerForm.get('username')?.invalid
+                "
+                class="text-red-500 text-md"
+              >
+                <small *ngIf="loginFreelancerForm.get('username')?.errors?.['required']"
+                  >El username es obligatorio.</small
+                >
+                <small *ngIf="loginFreelancerForm.get('username')?.errors?.['minlength']"
+                  >Mínimo 4 caracteres.</small
+                >
+              </div>
+            </div>
 
-            <button class="btn bg-green-600 text-white  mt-4">Iniciar Sesion</button>
+            <div>
+              <label class="label">Password</label>
+              <label class="input w-full">
+                <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
+                <input
+                  class="text-md w-full"
+                  type="password"
+                  placeholder="Ingresa tu contraseña"
+                  formControlName="password"
+                  required
+                />
+              </label>
+              <div
+                *ngIf="
+                  loginFreelancerForm.get('password')?.touched &&
+                  loginFreelancerForm.get('password')?.invalid
+                "
+                class="text-red-500 text-md"
+              >
+                <small *ngIf="loginFreelancerForm.get('password')?.errors?.['required']"
+                  >La contraseña es obligatoria.</small
+                >
+                <small *ngIf="loginFreelancerForm.get('password')?.errors?.['minlength']"
+                  >Mínimo 6 caracteres.</small
+                >
+              </div>
+            </div>
+
+            <button class="btn btn-success text-white mt-4">Iniciar Sesion</button>
           </fieldset>
         </form>
         <div class="flex justify-between items-center mt-5">
@@ -55,27 +95,67 @@
 
       <input type="radio" name="my_tabs_2" class="tab text-md" aria-label="Contratista" />
       <div class="tab-content mt-5">
-        <form action="">
+        <form [formGroup]="loginContratistaForm" (ngSubmit)="loginUserContratista()">
           <fieldset class="fieldset w-full">
-            <label class="label">Email</label>
+            <div>
+              <label class="label">Username</label>
 
-            <label class="input w-full">
-              <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
-              <input class="text-md w-full" type="email" placeholder="mail@site.com" required />
-            </label>
+              <label class="input w-full">
+                <lucide-angular [img]="User" class="text-gray-500 size-4"></lucide-angular>
+                <input
+                  class="text-md w-full"
+                  type="email"
+                  placeholder="ej. username123"
+                  formControlName="username"
+                  required
+                />
+              </label>
 
-            <label class="label">Password</label>
-            <label class="input w-full">
-              <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
-              <input
-                class="text-md w-full"
-                type="password"
-                placeholder="Ingresa tu contraseña"
-                required
-              />
-            </label>
+              <div
+                *ngIf="
+                  loginContratistaForm.get('username')?.touched &&
+                  loginContratistaForm.get('username')?.invalid
+                "
+                class="text-red-500 text-md"
+              >
+                <small *ngIf="loginContratistaForm.get('username')?.errors?.['required']"
+                  >El username es obligatorio.</small
+                >
+                <small *ngIf="loginContratistaForm.get('username')?.errors?.['minlength']"
+                  >Mínimo 4 caracteres.</small
+                >
+              </div>
+            </div>
 
-            <button class="btn bg-green-600 text-white mt-4">Iniciar Sesion</button>
+            <div>
+              <label class="label">Password</label>
+              <label class="input w-full">
+                <lucide-angular [img]="Key" class="text-gray-500 size-4"></lucide-angular>
+                <input
+                  class="text-md w-full"
+                  type="password"
+                  placeholder="Ingresa tu contraseña"
+                  formControlName="password"
+                  required
+                />
+              </label>
+              <div
+                *ngIf="
+                  loginContratistaForm.get('password')?.touched &&
+                  loginContratistaForm.get('password')?.invalid
+                "
+                class="text-red-500 text-md"
+              >
+                <small *ngIf="loginContratistaForm.get('password')?.errors?.['required']"
+                  >La contraseña es obligatoria.</small
+                >
+                <small *ngIf="loginContratistaForm.get('password')?.errors?.['minlength']"
+                  >Mínimo 6 caracteres.</small
+                >
+              </div>
+            </div>
+
+            <button class="btn btn-success text-white mt-4">Iniciar Sesion</button>
           </fieldset>
         </form>
         <div class="flex justify-between items-center mt-5">
@@ -86,7 +166,21 @@
     </div>
   </div>
   <div class="hidden md:flex h-[100vh] w-full relative">
-    <img class="w-full h-full object-cover" src="imglogin.jpg" alt="Imagen Login" />
+    <div class="absolute inset-0 bg-auth"></div>
     <div class="absolute inset-0 bg-green-600/40"></div>
+  </div>
+
+  <div *ngIf="errorToast" class="absolute bottom-5 right-5">
+    <div role="alert" class="alert alert-error alert-soft">
+      <lucide-angular [img]="Info"></lucide-angular>
+      <span>Error! Username or password incorrect</span>
+    </div>
+  </div>
+
+  <div *ngIf="successToast" class="absolute bottom-5 right-5">
+    <div role="alert" class="alert alert-success alert-soft">
+      <lucide-angular [img]="Info"></lucide-angular>
+      <span>Success! You will be redirected</span>
+    </div>
   </div>
 </div>
