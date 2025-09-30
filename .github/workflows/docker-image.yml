@@ -55,4 +55,4 @@ jobs:
       - name: Apply Kubernetes ingress
         run: sudo microk8s kubectl apply -f k8s/dev/ingress.yaml
       - name: Restart Kubernetes deployment
-        run: sudo microk8s kubectl rollout restart deployment/mf_authentication -n firsteps-dev
+        run: sudo microk8s kubectl rollout restart deployment/mf-authentication -n firsteps-dev
