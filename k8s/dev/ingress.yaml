@@ -1,7 +1,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-   name: mf_authentication
+   name: mf-authentication
    namespace: firsteps-dev
 spec:
    ingressClassName: public
@@ -13,10 +13,10 @@ spec:
    - host:
      http:
        paths:
-       - path: /api/mf_authentication
+       - path: /api/mf-authentication
          pathType: Prefix
          backend:
            service:
-             name: mf_authentication
+             name: mf-authentication
              port:
                number: 8080

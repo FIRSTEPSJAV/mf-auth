@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: mf_authentication
+  name: mf-authentication
   namespace: firsteps-dev
 spec:
   selector:
     matchLabels:
-      app: mf_authentication
+      app: mf-authentication
   replicas: 1
   template:
     metadata:
       labels:
-         app: mf_authentication
+         app: mf-authentication
     spec:
       imagePullSecrets:
          - name: github-secret
       containers:
-         - name: mf_authentication
+         - name: mf-authentication
            image: ghcr.io/firstepsjav/mf_authentication:latest
            ports:
               - containerPort: 8080
@@ -24,12 +24,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: mf_authentication
+  name: mf-authentication
   namespace: firsteps-dev
 spec:
 #  type: NodePort
   selector:
-    app: mf_authentication
+    app: mf-authentication
   ports:
     - protocol: TCP
       port: 8080
