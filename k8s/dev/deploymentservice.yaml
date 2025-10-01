@@ -14,7 +14,7 @@ spec:
          app: mf-authentication
     spec:
       imagePullSecrets:
-         - name: github-secret
+         - name: ghcr-secret-mf-authentication
       containers:
          - name: mf-authentication
            image: ghcr.io/firstepsjav/mf_authentication:latest
