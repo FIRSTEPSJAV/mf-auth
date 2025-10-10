@@ -13,7 +13,7 @@ spec:
    - host:
      http:
        paths:
-       - path: /api/mf-authentication
+       - path: /mf-authentication
          pathType: Prefix
          backend:
            service:
