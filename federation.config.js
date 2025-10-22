@@ -4,6 +4,7 @@ module.exports = withNativeFederation({
   name: 'mf_authentication',
 
   exposes: {
+    './Component': './src/app/app.ts',
     './Login': './src/app/login/login.ts',
     './Signup': './src/app/signup/signup.ts',
     './ResetPassword': './src/app/reset-password/reset-password.ts',
