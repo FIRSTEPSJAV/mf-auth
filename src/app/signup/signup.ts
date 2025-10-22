@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Key, LucideAngularModule, User, Phone, IdCard, Info } from 'lucide-angular';
 import axios from 'axios';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-signup',
@@ -64,9 +65,12 @@ export class Signup {
       console.log('Formulario válido', this.signupForm.value);
       // Aquí enviarías al backend
       const response = await axios.post(
-        'http://localhost:8080/api/ms-auth/auth/register',
+        `${environment.apiUrl}/api/ms-auth/auth/register`,
         this.signupForm.value
       );
+      console.log(response);
+      localStorage.setItem('freelancerToken', response.data.token);
+
       this.activateSuccessToast();
       this.signupForm.reset();
     } else {
@@ -80,9 +84,13 @@ export class Signup {
       console.log('Formulario válido', this.signupFormContratista.value);
       // Aquí enviarías al backend
       const response = await axios.post(
-        `http://localhost:8080/api/ms-auth/auth/register`,
+        `${environment.apiUrl}/api/ms-auth/auth/register`,
         this.signupFormContratista.value
       );
+      console.log(response);
+
+      localStorage.setItem('employerToken', response.data.token);
+
       this.activateSuccessToast();
       this.signupFormContratista.reset();
     } else {

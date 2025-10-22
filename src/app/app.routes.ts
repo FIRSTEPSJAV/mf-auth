@@ -19,7 +19,7 @@ export const routes: Routes = [
     component: ForgotPassword,
   },
   {
-    path: 'reset-password/:token',
+    path: 'reset-password',
     component: ResetPassword,
   },
   {

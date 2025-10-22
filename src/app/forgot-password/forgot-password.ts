@@ -4,6 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import axios from 'axios';
 import { LucideAngularModule, User } from 'lucide-angular';
 import { ToastrService } from 'ngx-toastr';
+import { environment } from '../../environments/environment';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-forgot-password',
@@ -13,10 +15,11 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class ForgotPassword {
   readonly User = User;
+  
 
   forgotPasswordForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private toastService: ToastrService) {
+  constructor(private fb: FormBuilder, private toastService: ToastrService, private router: Router) {
     this.forgotPasswordForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
     });
@@ -29,8 +32,12 @@ export class ForgotPassword {
       this.toastService.success('El correo se ha enviado con exito');
       // Aquí enviarías al backend
       const response = await axios.post(
-        `http://localhost:8080/api/ms-auth/auth/recover_password/${this.forgotPasswordForm.value.email}`,
+        `${environment.apiUrl}/api/ms-auth/auth/recover_password/${this.forgotPasswordForm.value.email}`,
       );
+
+      //this.router.navigate(["/reset-password"])
+
+
     } else {
       this.forgotPasswordForm.markAllAsTouched();
       this.toastService.error('Algo salio mal, reintenta nuevamente');

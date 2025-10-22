@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import axios from 'axios';
 import { Info, Key, LucideAngularModule, User } from 'lucide-angular';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -11,17 +12,15 @@ import { Info, Key, LucideAngularModule, User } from 'lucide-angular';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login {
+export class Login implements OnInit {
   readonly User = User;
   readonly Key = Key;
   readonly Info = Info;
-
 
   errorToast: boolean;
   successToast: boolean;
   loginFreelancerForm: FormGroup;
   loginContratistaForm: FormGroup;
-
 
   constructor(private fb: FormBuilder, private router: Router) {
     this.loginFreelancerForm = this.fb.group({
@@ -38,14 +37,29 @@ export class Login {
     this.successToast = false;
   }
 
-  activateErrorToast(){
+  ngOnInit(): void {
+    const employerToken = localStorage.getItem('employerToken');
+    const freelancerToken = localStorage.getItem('freelancerToken');
+
+    if (employerToken) {
+      this.router.navigate(['/dashboard-contratista/freelancers']);
+      return;
+    }
+
+    if (freelancerToken) {
+      this.router.navigate(['/dashboard-freelancer/profile']);
+      return;
+    }
+  }
+
+  activateErrorToast() {
     this.errorToast = true;
     setTimeout(() => {
       this.errorToast = false;
     }, 3000);
   }
 
-  activateSuccessToast(){
+  activateSuccessToast() {
     this.successToast = true;
     setTimeout(() => {
       this.successToast = false;
@@ -57,15 +71,20 @@ export class Login {
       console.log('Formulario válido', this.loginFreelancerForm.value);
       // Aquí enviarías al backend
       const response = await axios.post(
-        'http://localhost:8080/api/ms-auth/auth/login',
+        `${environment.apiUrl}/api/ms-auth/auth/login`,
         this.loginFreelancerForm.value
       );
-      console.log(response);
-      localStorage.setItem('freelancerToken', response.data.token);
-      this.activateSuccessToast();
-      this.router.navigate(["/dashboard-freelancer/profile"])
-      
 
+      console.log(response);
+
+      if (response.data?.token == null) {
+        this.activateErrorToast();
+        return;
+      }
+      localStorage.setItem('freelancerToken', response.data.token);
+      localStorage.setItem('username', this.loginFreelancerForm.value.username);
+      this.activateSuccessToast();
+      this.router.navigate(['/dashboard-freelancer/profile']);
     } else {
       this.loginFreelancerForm.markAllAsTouched();
       this.activateErrorToast();
@@ -77,14 +96,20 @@ export class Login {
       console.log('Formulario válido', this.loginContratistaForm.value);
       // Aquí enviarías al backend
       const response = await axios.post(
-        `http://localhost:8080/api/ms-auth/auth/login`,
+        `${environment.apiUrl}/api/ms-auth/auth/login`,
         this.loginContratistaForm.value
       );
 
-      localStorage.setItem('employerToken', response.data.token);
-      this.activateSuccessToast();
-            this.router.navigate(["/dashboard-contratista/freelancers"])
+      if (response.data?.token == null) {
+        this.activateErrorToast();
+        return;
+      }
 
+      localStorage.setItem('employerToken', response.data.token);
+      localStorage.setItem('username', this.loginContratistaForm.value.username);
+
+      this.activateSuccessToast();
+      this.router.navigate(['/dashboard-contratista/freelancers']);
     } else {
       this.loginContratistaForm.markAllAsTouched();
       this.activateErrorToast();
