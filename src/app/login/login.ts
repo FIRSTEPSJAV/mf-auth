@@ -40,15 +40,18 @@ export class Login implements OnInit {
   ngOnInit(): void {
     const employerToken = localStorage.getItem('employerToken');
     const freelancerToken = localStorage.getItem('freelancerToken');
+    const validated = localStorage.getItem('validated');
 
-    if (employerToken) {
-      this.router.navigate(['/dashboard-contratista/freelancers']);
-      return;
-    }
+    if (validated) {
+      if (employerToken) {
+        this.router.navigate(['/dashboard-contratista/manage-projects']);
+        return;
+      }
 
-    if (freelancerToken) {
-      this.router.navigate(['/dashboard-freelancer/profile']);
-      return;
+      if (freelancerToken) {
+        this.router.navigate(['/dashboard-freelancer/profile']);
+        return;
+      }
     }
   }
 
@@ -83,6 +86,8 @@ export class Login implements OnInit {
       }
       localStorage.setItem('freelancerToken', response.data.token);
       localStorage.setItem('username', this.loginFreelancerForm.value.username);
+      localStorage.setItem('validated', 'true');
+
       this.activateSuccessToast();
       this.router.navigate(['/dashboard-freelancer/profile']);
     } else {
@@ -107,9 +112,10 @@ export class Login implements OnInit {
 
       localStorage.setItem('employerToken', response.data.token);
       localStorage.setItem('username', this.loginContratistaForm.value.username);
+      localStorage.setItem('validated', 'true');
 
       this.activateSuccessToast();
-      this.router.navigate(['/dashboard-contratista/freelancers']);
+      this.router.navigate(['/dashboard-contratista/manage-projects']);
     } else {
       this.loginContratistaForm.markAllAsTouched();
       this.activateErrorToast();
